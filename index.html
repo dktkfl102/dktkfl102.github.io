@@ -74,6 +74,17 @@ h1 { font-size: clamp(44px, 9vw, 72px); line-height: 1.1; letter-spacing: -0.02e
 .case .result::before { content: "→ "; font-family: var(--mono); color: var(--acc); }
 .stack { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; color: var(--mut); }
 
+/* 이전 작업: 왼쪽 기간, 오른쪽 내용 */
+.tl { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; }
+.tl .when, .tl .what { padding: 20px 0; border-top: 1px solid var(--rule); }
+.tl .when { font-family: var(--mono); font-size: 13px; color: var(--mut); padding-top: 24px; }
+.tl .what { display: flex; flex-direction: column; gap: 8px; }
+.tl h3 { font-size: 17px; line-height: 1.45; }
+.tl h3 span { margin-left: 6px; font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--acc); white-space: nowrap; }
+.tl p { font-size: 15px; color: var(--mut); max-width: 65ch; }
+.tl .stack { margin-top: 0; padding-top: 0; }
+@media (max-width: 640px) { .tl { grid-template-columns: minmax(0, 1fr); } .tl .when { padding-bottom: 0; } .tl .what { border-top: 0; padding-top: 6px; } }
+
 /* 기술 범위 */
 .kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; font-size: 15px; }
 .kv b { font-family: var(--mono); font-weight: 400; color: var(--acc); }
@@ -117,7 +128,7 @@ footer { font-family: var(--mono); font-size: 13px; color: var(--mut); }
 
 <section id="work">
   <h2><b>$</b> ls 작업-사례/</h2>
-  <p class="note">운영 중인 위치 기반 SNS 앱에서 Android, 서버, 인프라를 맡아 직접 진행한 작업입니다. 서비스 이름은 밝히지 않습니다.</p>
+  <p class="note">지금은 운영 중인 위치 기반 SNS 앱에서 Android, 서버, 인프라를 맡고 있습니다. 아래는 여기서 직접 진행한 작업입니다. 서비스 이름은 밝히지 않습니다.</p>
   <div class="grid">
 
     <article class="case">
@@ -230,12 +241,76 @@ footer { font-family: var(--mono); font-size: 13px; color: var(--mut); }
 </section>
 
 <section>
+  <h2><b>$</b> ls 이전-작업/</h2>
+  <p class="note">그 전에는 금융과 블록체인 서비스에서 웹 프론트엔드와 하이브리드 앱을 만들었고, 2021년부터는 프론트엔드 파트를 이끌었습니다. 서비스 이름은 밝히지 않습니다.</p>
+  <div class="tl">
+
+    <div class="when">2025.01</div>
+    <div class="what">
+      <h3>AI 검색 엔진 API 개발</h3>
+      <p>외주로 진행한 검색 API 개발.</p>
+    </div>
+
+    <div class="when">2024.12 – 2025.01</div>
+    <div class="what">
+      <h3>개인 iOS 앱 개발</h3>
+      <p>기획부터 개발까지 혼자 진행한 자체 앱.</p>
+    </div>
+
+    <div class="when">2023.11 – 2024.09</div>
+    <div class="what">
+      <h3>채권 토큰증권 발행 관리 시스템 <span>프론트엔드 리딩</span></h3>
+      <p>발행 항목을 관리하는 사이트의 프론트엔드 설계와 퍼블리싱. 재사용과 확장을 기준으로 구조를 잡았습니다.</p>
+      <div class="stack">React · TypeScript · Vite · Tailwind · React Query · Zustand</div>
+    </div>
+
+    <div class="when">2022.11 – 2023.04</div>
+    <div class="what">
+      <h3>코인 거래소 웹과 모바일 웹뷰 <span>프론트엔드 리딩</span></h3>
+      <p>프로젝트 구조와 웹·모바일 환경을 구성했습니다. WebSocket으로 시세와 거래 데이터를 실시간 표시하고, 데이터 병합과 렌더링 최소화로 화면 성능을 개선했습니다. 호가창과 체결 화면을 구현했습니다.</p>
+      <div class="stack">Vue · Vuex · Vite · WebSocket</div>
+    </div>
+
+    <div class="when">2021.08 – 2023.04</div>
+    <div class="what">
+      <h3>부동산 조각투자 앱 <span>프론트엔드 리딩</span></h3>
+      <p>React Native 안에서 웹뷰를 띄우는 하이브리드 앱. 사용자 화면, 앱, 백엔드 사용자 파트, 공통 발송 프로젝트를 맡았습니다. 코드 푸시, 인증서 로그인, 모바일 보안 프로그램, 푸시 연동, E2E 테스트를 적용했고, 유지보수 기간에는 번들링 도구 버전을 올리고 번들 크기를 줄였습니다.</p>
+      <div class="stack">Vue 3 · React Native · Kotlin · Spring Boot · RabbitMQ · Cypress</div>
+    </div>
+
+    <div class="when">2020.07 – 2021.07</div>
+    <div class="what">
+      <h3>헤드헌팅 플랫폼</h3>
+      <p>헤드헌터용 화면, 백오피스, 하이브리드 앱을 개발했습니다. React Native 환경 구성과 배포 관리, 본인확인 모듈과 기업 검색 API 연동, 배치 작업과 결과 알림을 맡았습니다.</p>
+      <div class="stack">Vue · Nuxt · React Native · Kotlin · Spring Boot</div>
+    </div>
+
+    <div class="when">2018.03 – 2021.11</div>
+    <div class="what">
+      <h3>블록체인 지갑 앱과 리뉴얼 버전</h3>
+      <p>초기 구축부터 참여해 하이브리드 앱, 지갑 엔진, 백엔드, 백오피스를 모두 개발했습니다. iOS와 Android 배포 관리, 난독화와 백신 적용, 결제 모듈 연동, 리워드 출금 기능을 맡았습니다.</p>
+      <div class="stack">Ionic · Cordova · Angular · TypeScript · Python · Django</div>
+    </div>
+
+    <div class="when">2018.03 – 2020.07</div>
+    <div class="what">
+      <h3>암호화폐 거래소 3곳의 백오피스와 모바일 거래 화면</h3>
+      <p>관리자 권한, 회원, 입출금, 고객지원 관리 기능과 배너·팝업 관리, 다국어 처리, E2E 테스트를 구현하고 유지보수했습니다.</p>
+      <div class="stack">Angular · TypeScript · Python · Django · Vue · Nuxt</div>
+    </div>
+
+  </div>
+</section>
+
+<section>
   <h2><b>$</b> cat 기술-범위.txt</h2>
   <div class="kv">
-    <b>android</b><div>Kotlin</div>
-    <b>server</b><div>PHP (CodeIgniter), MySQL</div>
+    <b>web</b><div>React, Vue 3, Nuxt, Angular, TypeScript, Tailwind</div>
+    <b>app</b><div>Kotlin (Android), React Native, Ionic</div>
+    <b>server</b><div>PHP (CodeIgniter), Kotlin · Spring Boot, Python · Django, MySQL</div>
     <b>infra</b><div>AWS, Amazon Linux, Firebase</div>
-    <b>etc</b><div>OpenAI API, Playwright, 지도·장소 API, 본인인증, 결제 연동</div>
+    <b>etc</b><div>WebSocket, RabbitMQ, OpenAI API, Playwright, Cypress, 본인인증, 결제 연동</div>
+    <b>cert</b><div>정보처리기사</div>
   </div>
 </section>
 
